@@ -8,9 +8,13 @@ import "common.proto";
 
 message CreateGameRequest {
     common.CallerContext ctx = 1;
-    string creator_player_id = 2;
+    reserved 2;
+    reserved "creator_player_id";
     common.GameType game_type = 3;
     int64 bet_amount = 4;
+    optional string community_id = 5;
+    optional string target_user_fk = 6;
+    optional common.Platform target_platform = 7;
 }
 
 message CreateGameResponse {
@@ -31,7 +35,8 @@ message JoinGameResponse {
 message MakeMoveRequest {
     common.CallerContext ctx = 1;
     string game_id = 2;
-    string player_id = 3;
+    reserved 3;
+    reserved "player_id";
     int32 move_index = 4;
     google.protobuf.Struct move_data = 5;
 }

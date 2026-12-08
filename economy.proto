@@ -9,7 +9,9 @@ import "common.proto";
 
 message AddNewUserRequest {
     common.CallerContext ctx = 1;
-    string platform_user_id = 2;
+    reserved 2;
+    reserved "platform_user_id";
+    optional string community_id = 3;
 }
 
 message AddNewUserResponse {
@@ -19,19 +21,27 @@ message AddNewUserResponse {
 
 message GetBalanceRequest {
     common.CallerContext ctx = 1;
-    string player_id = 2; // optional: internal UUID
+    reserved 2;
+    reserved "player_id";
+    optional string target_user_fk = 3;
+    optional common.Platform target_platform = 4;
+    optional string community_id = 5;
 }
 
 message GetBalanceResponse {
-    string player_id = 1;
-    int64 balance = 2;
+    reserved 1,2;
+    reserved "player_id", "balance";
+    repeated CommunityBalance balances = 3;
 }
 
 message PayUserRequest {
     common.CallerContext ctx = 1;
-    string sender_id = 2;
-    string receiver_id = 3;
+    reserved 2, 3;
+    reserved "sender_id", "receiver_id";
     int64 amount = 4;
+    string target_user_fk = 5;
+    optional common.Platform target_platform = 6;
+    optional string community_id = 7;
 }
 
 message PayUserResponse {
@@ -42,7 +52,9 @@ message PayUserResponse {
 
 message ProcessDailyRewardRequest {
     common.CallerContext ctx = 1;
-    string player_id = 2;
+    reserved 2;
+    reserved "player_id";
+    optional string community_id = 3;
 }
 
 message ProcessDailyRewardResponse {
@@ -53,9 +65,11 @@ message ProcessDailyRewardResponse {
 
 message GenerateConnectionCodeRequest {
     common.CallerContext ctx = 1;
-    string source_player_id = 2;
+    reserved 2;
+    reserved "source_player_id";
     int32 ttl_seconds = 3;
     common.Platform target_platform = 4;
+    optional string community_id = 5;
 }
 
 message GenerateConnectionCodeResponse {
@@ -65,10 +79,9 @@ message GenerateConnectionCodeResponse {
 
 message AddConnectionRequest {
     common.CallerContext ctx = 1;
-    string source_player_id = 2;
+    reserved 2, 4, 5;
+    reserved "source_player_id", "target_platform_user_id", "target_platform";
     string connection_code = 3;
-    string target_platform_user_id = 4;
-    common.Platform target_platform = 5;
 }
 
 message AddConnectionResponse {
@@ -82,15 +95,26 @@ message TransactionRecord {
     common.TransactionType tx_type = 4;
     google.protobuf.Struct metadata = 5;
     google.protobuf.Timestamp created_at = 6;
+    string community_id = 7;
 }
 
 message ListTransactionsRequest {
     common.CallerContext ctx = 1;
-    string player_id = 2;
+    reserved 2;
+    reserved "player_id";
     int32 limit = 3;
     int32 offset = 4;
+    optional string target_user_fk = 5;
+    optional common.Platform target_platform = 6;
+    optional string community_id = 7;
 }
 
 message ListTransactionsResponse {
     repeated TransactionRecord transactions = 1;
+}
+
+message CommunityBalance {
+    string community_id = 1;
+    string player_id = 2;
+    int64 balance = 3;
 }
