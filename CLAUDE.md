@@ -43,9 +43,13 @@ protoc -I . --descriptor_set_out=/dev/null <file>.proto   # syntax/type check
 - `services.proto` (`aura.sharkbot.v1`): `ModerationService`, `EconomyService`, `GameService`, referencing messages as `moderation.X` etc. Routes: `/aura.sharkbot.v1.<Service>/<Method>`.
 - Errors use standard gRPC status codes; there is no result wrapper in responses.
 - Platform-side IDs use the `*_fk` naming.
+- `ctx` (`CallerContext`) is the platform context of the event (command issuer or moderated message author). Any other user is `target_user_fk` + `optional target_platform` (defaults to `ctx.platform`); never repeat the caller in a field.
+- Economy is per community: requests take `optional community_id`, falling back to the community of `ctx.server_fk`.
+- Removed fields are `reserved` (number and name); new fields never reuse numbers. Renumbering is allowed once, when cutting `v1.0.0`.
+- Enum values carry the full enum-name prefix (e.g. `ACTION_OUTCOME_APPLIED`), since values are package-scoped.
 - `.gitattributes` `export-ignore`s everything except the protos and README, so `git archive` and GitHub tag archives ship only those.
 
-Releases: pushing a `v*` git tag triggers `.github/workflows/release.yml`, which checks the tag (`vM.m.p` format, annotated with a non-empty message, package `vM` matching from v1 on), runs the syntax check and publishes a GitHub release with notes from the tag message. The release has no uploaded assets; consumers use GitHub's auto source archives (they honor `export-ignore` and unpack to `proto-<version>/`). The repo is private, so downloads go through `gh release download`. No CHANGELOG file. Versioning rules (SemVer; patch normally 0; during 0.x breaking changes bump the minor and the package stays `v1`) are in the README. Progress, decisions and next steps: `.claude/proto-split.md`.
+Releases: pushing a `v*` git tag triggers `.github/workflows/release.yml`, which checks the tag (`vM.m.p` format, annotated with a non-empty message, package `vM` matching from v1 on), runs the syntax check and publishes a GitHub release with notes from the tag message. The release has no uploaded assets; consumers use GitHub's auto source archives (they honor `export-ignore` and unpack to `proto-<version>/`). The repo is private, so downloads go through `gh release download`. No CHANGELOG file. Versioning rules (SemVer; patch normally 0; during 0.x breaking changes bump the minor and the package stays `v1`) are in the README. Progress, decisions and next steps: `.claude/proto-split.md` (split + release pipeline), `.claude/issues-economy.md` (issues #1–#5, `v0.2.0`), `.claude/db-changes-v0.2.0.md` (DB changes the owner applies in `../infra`).
 
 Enum values are meant to mirror the Postgres enum types in `../infra/db` (see `../infra/CLAUDE.md`, "Schema domains"); domain boundaries for the split should follow the DB's (moderation vs economy vs community core). Platform-side IDs are strings paired with a `Platform`; internal IDs are UUID strings.
 
@@ -79,4 +83,4 @@ This is a diploma project, so these rules take precedence over convenience. Sour
 
 ## Roadmap item for this repo
 
-**Phase 1, item 2 — Proto split**: split the monolithic proto into multiple files mirroring the DB's domain boundaries (done), then set up the release workflow and tag the first version (done: `v0.1.0`, 2026-10-06). Remaining follow-up is in the api repo (codegen script, see Consumers). Workflow: plan → implement → tests → CI check → propose commits → next item.
+**Phase 1, item 2 — Proto split**: split the monolithic proto into multiple files mirroring the DB's domain boundaries (done), then set up the release workflow and tag the first version (done: `v0.1.0`, 2026-10-06). Issues #1, #2, #3, #5 released in `v0.2.0` (2026-12-08); #4 (remaining strikes) is deferred until the DB has an escalation ladder. Remaining follow-up is outside this repo: DB migrations in `../infra` (see `.claude/db-changes-v0.2.0.md`) and the api repo (codegen script, see Consumers; proto pin to `0.2`). Workflow: plan → implement → tests → CI check → propose commits → next item.

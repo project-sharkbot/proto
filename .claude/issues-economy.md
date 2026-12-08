@@ -25,6 +25,11 @@
   Claude compiled the DB changes for v0.2.0 into `.claude/db-changes-v0.2.0.md` (SQL sketches, not run).
 - 2026-12-08: third review: all points fixed; protoc + ts-proto OK. Claude proposed 6 commits (#1+#2 combined,
   since they change the same lines) and the `v0.2.0` tag message in chat.
+- 2026-12-08: owner pushed main + `v0.2.0`. Claude checked with gh: release run 48070740614 succeeded, notes
+  equal the tag message, no assets, tag points at origin/main (a82c6c2); #1, #2, #3, #5 closed, #4 open
+  (deferred). Downloaded tar.gz holds README + 5 protos under `proto-0.2.0/` and compiles with protoc.
+- 2026-12-08: with the owner's go-ahead, Claude updated CLAUDE.md: ctx/target, per-community, reserved and enum
+  prefix conventions in Layout; notes file pointers; roadmap (v0.2.0, #4 deferred, infra/api follow-ups).
 
 ## Decisions (owner)
 - The caller is always `ctx`. Any other user is `target_user_fk` (platform ID; the bot only knows the mention's
@@ -107,12 +112,12 @@ Response `*_id` fields (turn, winner, players) are internal output IDs: unchange
 - `../services/api`: codegen script compiles only the first .proto (still open); bump pin to `0.2`.
 
 ## Next steps
-1. [ ] Owner edits the protos per the plan above; Claude reviews with protoc + ts-proto codegen.
-2. [ ] Commits (Closes #N each):
+1. [x] Owner edits the protos per the plan above; Claude reviews with protoc + ts-proto codegen.
+2. [x] Commits (Closes #N each):
    - `refactor(proto)!: prefix target user fields and drop caller duplicates` (#1): economy.proto, game.proto
    - `feat(proto)!: scope economy to communities` (#2): economy.proto, game.proto
    - `feat(proto)!: list all actions and temp-ban duration in CheckMessageResponse` (#3): common.proto, moderation.proto
    - `feat(proto): add ReportActionResult for moderation action outcomes` (#5): moderation.proto, services.proto, README.md
    #1 and #2 touch the same messages: edit in that order and commit between, or one commit closing both.
-3. [ ] Tag `v0.2.0` (annotated; notes list #1, #2, #3, #5 and the breaking changes).
+3. [x] Tag `v0.2.0` (annotated; notes list #1, #2, #3, #5 and the breaking changes).
 4. [ ] Comment on #4 that it's deferred (owner, or Claude with permission).
