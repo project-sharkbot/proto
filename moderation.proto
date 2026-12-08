@@ -29,7 +29,7 @@ message CreateRulesetRequest {
     common.CallerContext ctx = 1;
     string ruleset_name = 2;
     repeated RuleConfig rules = 3;
-    string belongs_to_community_id = 4; // optional: community UUID
+    optional string belongs_to_community_id = 4; // optional: community UUID
 }
 
 message CreateRulesetResponse {
@@ -63,7 +63,7 @@ message SetActiveRulesetResponse {
 }
 
 message GetRulesetsRequest {
-    common.CallerContext ctx = 1; // optional; used to filter by server
+    common.CallerContext ctx = 1;
     common.Platform platform = 2;
     string server_fk = 3;
 }
