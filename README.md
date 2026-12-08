@@ -2,7 +2,8 @@
 
 This repository contains the protobuf files for the Sharkbot project's gRPC communication and message definition. 
 
-This README.md file is to explain the structure, usage and compilation of these files for your usage or for an agent to read and understand how to use.
+This README.md file is to explain the structure, usage and compilation of these files for your usage or for an agent 
+to read and understand how to use.
 
 ## Structure
 
@@ -57,7 +58,16 @@ Do not commit those classes as they should always be generated to keep up to dat
 
 Make sure the output directory exists or create it (for example `mkdir -p <out-dir>`) before running `protoc`.
 
-The versioning helps maintaining reproducibility and tracking changes, the `.gitattributes` file sets all other files to be excluded, allowing for minimal overhead when copying into projects. 
+The versioning helps maintaining reproducibility and tracking changes, the `.gitattributes` file sets all other files 
+to be excluded, allowing for minimal overhead when copying into projects. 
+
+### CallerContext
+CallerContext is the platform context of the event, for example author of a message or issuer of a command. Any other 
+user is passed as the `target_user_fk` and platform is assumed from the context unless `target_platform` is present.
+
+### CheckMessage and ReportActionResult
+CheckMessage can return actions that should be taken with a given duration and ReportActionResult is used by the bot
+to report the outcome once per action. An unset `community_id` falls back to the community of the context's `server_fk`.
 
 ## Compilation
 
