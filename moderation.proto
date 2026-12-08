@@ -137,3 +137,23 @@ message RulesetOverride {
 message ListRulesetOverridesResponse {
     repeated RulesetOverride overrides = 1;
 }
+
+enum ActionOutcome {
+    ACTION_OUTCOME_UNSPECIFIED = 0;
+    ACTION_OUTCOME_APPLIED = 1;
+    ACTION_OUTCOME_FAILED_MISSING_PERMISSIONS = 2;
+    ACTION_OUTCOME_FAILED_ROLE_HIERARCHY = 3;
+    ACTION_OUTCOME_FAILED_USER_UNREACHABLE = 4;
+    ACTION_OUTCOME_FAILED_OTHER = 5;
+}
+
+message ReportActionResultRequest {
+    common.CallerContext ctx = 1;
+    string log_id = 2;
+    common.ActionType action = 3;
+    ActionOutcome outcome = 4;
+    optional string detail = 5;
+}
+
+message ReportActionResultResponse {
+}

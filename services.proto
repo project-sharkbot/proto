@@ -33,6 +33,9 @@ service ModerationService {
     // Overrides
     rpc CreateRulesetOverride (moderation.CreateRulesetOverrideRequest) returns (moderation.CreateRulesetOverrideResponse);
     rpc ListRulesetOverrides (moderation.ListRulesetOverridesRequest) returns (moderation.ListRulesetOverridesResponse);
+
+    // ReportActionResult
+    rpc ReportActionResult (moderation.ReportActionResultRequest) returns (moderation.ReportActionResultResponse);
 }
 
 service GameService {
