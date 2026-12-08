@@ -30,6 +30,7 @@ enum ActionType {
   ACTION_WARN_USER = 3;
   ACTION_TEMP_BAN = 4;
   ACTION_PERMA_BAN = 5;
+  ACTION_KICK = 6;
 }
 
 enum GameType {

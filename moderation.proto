@@ -13,12 +13,15 @@ message CheckMessageRequest {
 
 message CheckMessageResponse {
     bool violation_found = 1;
-    common.ActionType action_required = 2;
+    reserved 2;
+    reserved "action_required";
     common.RuleType rule_violated = 3;
-    string rule_id = 4;           // internal rule UUID if applicable
-    string log_id = 5;            // moderation_logs id
+    string rule_id = 4;                     // internal rule UUID if applicable
+    string log_id = 5;                      // moderation_logs id
     int32 strike_count = 6;
     string human_message = 7;
+    repeated common.ActionType actions_required = 8;
+    int32 action_duration_sec = 9;
 }
 
 // Ruleset CRUD
